@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Persons - Accueil</title>
+    <!-- Feuille de style dans static/ (slide 81) -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Gestion des personnes</h1>
+
+    <!-- Table : boucle Jinja2 sur la liste persons (slide 33).
+         Chaque element est un dictionnaire avec les colonnes de person. -->
+    <div id="container_table">
+        <table id="table_container">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nom</th>
+                    <th>Prenom</th>
+                    <th>Points</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for person in persons %}
+                <tr class="row">
+                    <td>{{ person.id }}</td>
+                    <td>{{ person.nom }}</td>
+                    <td>{{ person.prenom }}</td>
+                    <td>{{ person.points }}</td>
+                </tr>
+                {% else %}
+                <tr class="row">
+                    <td colspan="4">Aucune personne en base.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Boutons : chacun pointe vers une route Flask (slides 71-74). -->
+    <div id="container_btn">
+        <a class="btn-add" href="{{ url_for('formAdd') }}">Ajouter</a>
+        <a class="btn-update" href="{{ url_for('formUpdate') }}">Modifier</a>
+        <a class="btn-delete" href="{{ url_for('formDelete') }}">Supprimer</a>
+        <a class="btn-json" href="{{ url_for('dataJson') }}">JSON</a>
+    </div>
+</body>
+</html>

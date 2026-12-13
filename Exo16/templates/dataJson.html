@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Données JSON</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Données JSON</h1>
+
+    <!-- Exo 16 : le template recoit le dictionnaire payload et affiche
+         le JSON avec le filtre tojson (slide 92). -->
+    <pre id="json_output">{{ payload | tojson(indent=2) }}</pre>
+
+    <div id="container_btn">
+        <a class="btn-add" href="{{ url_for('index') }}">Retour</a>
+    </div>
+</body>
+</html>
